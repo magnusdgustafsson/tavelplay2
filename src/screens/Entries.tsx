@@ -151,25 +151,23 @@ export function Entries() {
         )}
 
         {guests.length > 0 && (
-          <div className="list">
-            {recurring.length > 0 && <div className="section-label">Guests tonight</div>}
-            <div className="grid-2">
-              {guests.map((p) => (
-                <div key={p.id} className={`list-item${p.active ? '' : ' inactive'}`}>
-                  <span className="name">
-                    {p.name}
-                    {!p.active && ' (removed)'}
-                  </span>
-                  {p.active ? (
-                    <button className="btn btn-secondary btn-small" onClick={() => remove(p)}>
-                      Remove
-                    </button>
-                  ) : (
-                    <button className="btn btn-secondary btn-small" onClick={() => add(p.name)}>
-                      Add back
-                    </button>
-                  )}
-                </div>
+          <div className="panel checkin">
+            <div className="checkin-head">
+              <h3>{recurring.length > 0 ? 'Guests tonight' : 'Players tonight'}</h3>
+            </div>
+            <div className="checkin-grid">
+              {[...guests].sort(byName).map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  className={`chip${p.active ? ' on' : ''}`}
+                  aria-pressed={p.active}
+                  title={p.active ? 'Tap to remove from tonight' : 'Tap to add back'}
+                  onClick={() => (p.active ? void remove(p) : add(p.name))}
+                >
+                  {p.active && <span className="chip-check">✓</span>}
+                  <span className="chip-name">{p.name}</span>
+                </button>
               ))}
             </div>
           </div>
