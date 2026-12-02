@@ -145,3 +145,12 @@ describe('best of 3', () => {
     expect(fin.series).toBeUndefined();
   });
 });
+
+describe('reset all data', () => {
+  it('turns Best of 3 off but keeps max score', () => {
+    useStore.getState().updateSettings({ maxScoreEnabled: true, bestOfThreeEnabled: true });
+    useStore.getState().resetAll();
+    expect(useStore.getState().settings.bestOfThreeEnabled).toBe(false);
+    expect(useStore.getState().settings.maxScoreEnabled).toBe(true);
+  });
+});

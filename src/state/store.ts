@@ -418,6 +418,8 @@ export const useStore = create<Store>()(
             s.settings.goalkeepersEnabled = false;
             s.settings.leftColor = DEFAULT_SETTINGS.leftColor;
             s.settings.rightColor = DEFAULT_SETTINGS.rightColor;
+            // A new evening starts with single games; Best of 3 is chosen again if wanted.
+            s.settings.bestOfThreeEnabled = false;
           }),
       };
     }),
