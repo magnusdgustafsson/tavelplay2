@@ -34,7 +34,12 @@ export function confirmDialog(
 /** Ask the user to pick one of several actions. Resolves null on cancel. */
 export function chooseDialog(
   message: string,
-  opts: { title?: string; choices: { label: string; value: string }[]; primary: { label: string; value: string } },
+  opts: {
+    title?: string;
+    choices: { label: string; value: string }[];
+    primary: { label: string; value: string };
+    cancelLabel?: string;
+  },
 ): Promise<string | null> {
   return new Promise((resolve) => {
     useDialogs.setState({
@@ -43,7 +48,7 @@ export function chooseDialog(
         title: opts.title,
         choices: opts.choices,
         confirmLabel: opts.primary.label,
-        cancelLabel: 'Cancel',
+        cancelLabel: opts.cancelLabel ?? 'Cancel',
         resolve: (v) => resolve(v === 'ok' ? opts.primary.value : v),
       },
     });

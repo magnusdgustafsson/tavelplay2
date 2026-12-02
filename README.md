@@ -11,7 +11,8 @@ works offline once opened.
 - Random teams that remember every pair during the evening, so everyone
   plays with everyone about equally often (no lineup is repeated), a
   stick-throwing team draw animation, 60 s auto-start, edit teams, swap
-  sides, rematch
+  sides, rematch; if someone leaves before kick-off and the teams end up
+  uneven by two, the app suggests who should move (most variation)
 - Final game (offered after 4 games): two players tied for most wins, and
   two tied for fewest wins, are put on different teams so there is a single
   winner and a clear pig; afterwards the app goes straight to the stats

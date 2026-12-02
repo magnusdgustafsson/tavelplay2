@@ -43,6 +43,65 @@ export function pairCounts(history: readonly PastLineup[]): Map<string, number> 
   return counts;
 }
 
+/**
+ * Cost of putting each pair on the same team: ±(games together − games they
+ * "should" have had together by now)², plus a little if they were together in
+ * the previous game. Shared by the draw and the balancing suggestion.
+ */
+function pairWeights(playerIds: readonly string[], history: readonly PastLineup[]): number[][] {
+  const n = playerIds.length;
+  const together = (Math.ceil(n / 2) - 1) / Math.max(1, n - 1); // chance two players share a team
+  const counts = pairCounts(history);
+  const last = history[history.length - 1];
+  const lastTogether = last ? pairCounts([last]) : new Map<string, number>();
+  const present = history.map((g) => new Set([...g.left, ...g.right]));
+  return playerIds.map((a) =>
+    playerIds.map((b) => {
+      if (a === b) return 0;
+      const k = pairKey(a, b);
+      const both = present.filter((p) => p.has(a) && p.has(b)).length;
+      const diff = (counts.get(k) ?? 0) - both * together;
+      return Math.sign(diff) * diff * diff + (lastTogether.has(k) ? 1 : 0);
+    }),
+  );
+}
+
+/**
+ * Teams are uneven by two or more (someone left): who should move from the
+ * bigger team to the smaller one? Returns the candidates best-first – the
+ * move that gives the most variation tonight (same scoring as the draw),
+ * ties in random order. Moves that would put a pair that must stay apart
+ * (final game) on the same team are left out.
+ */
+export function suggestBalanceMoves(
+  teams: { left: readonly string[]; right: readonly string[] },
+  history: readonly PastLineup[],
+  separate: readonly (readonly [string, string])[] = [],
+  rng: Rng = Math.random,
+): string[] {
+  const diff = teams.left.length - teams.right.length;
+  if (Math.abs(diff) < 2) return [];
+  const [from, to] = diff > 0 ? [teams.left, teams.right] : [teams.right, teams.left];
+  const ids = [...from, ...to];
+  const w = pairWeights(ids, history);
+  const idx = new Map(ids.map((id, i) => [id, i]));
+  const cost = (team: readonly string[]) => {
+    let c = 0;
+    for (let i = 0; i < team.length; i++) for (let j = i + 1; j < team.length; j++) c += w[idx.get(team[i])!][idx.get(team[j])!];
+    return c;
+  };
+  const breaks = (team: readonly string[]) => separate.some(([a, b]) => team.includes(a) && team.includes(b));
+  const options = from
+    .map((id) => {
+      const newFrom = from.filter((x) => x !== id);
+      const newTo = [...to, id];
+      return { id, cost: cost(newFrom) + cost(newTo), ok: !breaks(newFrom) && !breaks(newTo), r: rng() };
+    })
+    .filter((o) => o.ok)
+    .sort((a, b) => a.cost - b.cost || a.r - b.r);
+  return options.map((o) => o.id);
+}
+
 /** Up to this many players every possible split is tried; above it we search. */
 const EXACT_MAX_PLAYERS = 16;
 const RESTARTS = 80;
@@ -72,23 +131,8 @@ export function randomizeTeams(
   const n = playerIds.length;
   if (n < 2) return null;
   const leftSize = Math.ceil(n / 2);
-  const together = (leftSize - 1) / (n - 1); // chance two players share a team
-
-  const counts = pairCounts(history);
-  const last = history[history.length - 1];
-  const lastTogether = last ? pairCounts([last]) : new Map<string, number>();
   const used = new Set(history.map((g) => teamSignature(g.left, g.right)));
-  const present = history.map((g) => new Set([...g.left, ...g.right]));
-
-  const w: number[][] = playerIds.map((a) =>
-    playerIds.map((b) => {
-      if (a === b) return 0;
-      const k = pairKey(a, b);
-      const both = present.filter((p) => p.has(a) && p.has(b)).length;
-      const diff = (counts.get(k) ?? 0) - both * together;
-      return Math.sign(diff) * diff * diff + (lastTogether.has(k) ? 1 : 0);
-    }),
-  );
+  const w = pairWeights(playerIds, history);
   // Index pairs that must be split. A huge cost steers the fast search away
   // from them; the final choice below treats them as a hard rule.
   const apart = separate

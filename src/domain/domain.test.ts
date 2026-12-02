@@ -12,7 +12,7 @@ import {
   winsByColor,
 } from './stats';
 import { bestGoalkeeperIds, calculateAwards, finalDrawRules, mvpScore } from './awards';
-import { isPlusMinusFair, pairCounts, randomizeTeams, reconcileTeams, teamSignature } from './teams';
+import { isPlusMinusFair, pairCounts, randomizeTeams, reconcileTeams, suggestBalanceMoves, teamSignature } from './teams';
 
 const players = (names: string[]): Player[] => names.map((n) => ({ id: n, name: n, active: true }));
 
@@ -355,5 +355,31 @@ describe('final game draw', () => {
       expect(r.left.includes('p0')).not.toBe(r.left.includes('p1'));
       expect(r.left.includes('p2')).not.toBe(r.left.includes('p3'));
     }
+  });
+});
+
+describe('balancing after someone leaves', () => {
+  it('suggests the player who has played least with the smaller team', () => {
+    // E has been with A, B, C (the small team) in every game; D never.
+    const history = [
+      { left: ['A', 'B', 'C', 'E'], right: ['D', 'F', 'G', 'H'] },
+      { left: ['A', 'B', 'C', 'E'], right: ['D', 'F', 'G', 'H'] },
+    ];
+    const teams = { left: ['A', 'B', 'C'], right: ['D', 'E', 'F', 'G', 'H'] };
+    const order = suggestBalanceMoves(teams, history, [], seeded(1));
+    expect(order).toHaveLength(5);
+    expect(order[order.length - 1]).toBe('E');
+    expect(order[0]).not.toBe('E');
+  });
+
+  it('nothing to suggest when teams differ by less than two', () => {
+    expect(suggestBalanceMoves({ left: ['A', 'B', 'C'], right: ['D', 'E'] }, [])).toEqual([]);
+  });
+
+  it('never breaks a final-game separation', () => {
+    const teams = { left: ['A'], right: ['B', 'C', 'D'] };
+    const order = suggestBalanceMoves(teams, [], [['A', 'B']], seeded(2));
+    expect(order).not.toContain('B');
+    expect(order.sort()).toEqual(['C', 'D']);
   });
 });

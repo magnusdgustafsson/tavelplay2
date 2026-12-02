@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { Player, Side, TeamColor, Teams as TeamsT } from '../domain/types';
 import type { FinalDraw } from '../domain/awards';
 import { teamLabel } from '../domain/types';
-import { playerName, useStore } from '../state/store';
+import { playerName, sessionLineups, useStore } from '../state/store';
+import { suggestBalanceMoves } from '../domain/teams';
 import { addPlayerMessage } from './Entries';
 import { alertDialog, chooseDialog, confirmDialog, showToast } from '../ui/dialogs';
 import { useCountdown } from '../ui/common';
@@ -175,8 +176,36 @@ function TeamCard({
       )
         return;
       removeFromTeams(id);
+      await offerBalance();
     }
     onAction();
+  };
+
+  /** Someone left and the teams are now uneven by 2+: suggest who moves. */
+  const offerBalance = async () => {
+    const st = useStore.getState();
+    if (!st.teams) return;
+    const fd = st.finalDraw;
+    const separate = fd ? [fd.crown, fd.pig].filter((p): p is [string, string] => !!p) : [];
+    const candidates = suggestBalanceMoves(st.teams, sessionLineups(st.games), separate);
+    for (let i = 0; candidates.length > 0; i = (i + 1) % candidates.length) {
+      const id = candidates[i];
+      const teams = useStore.getState().teams!;
+      const toSide: Side = teams.left.includes(id) ? 'right' : 'left';
+      const toColor = toSide === 'left' ? st.settings.leftColor : st.settings.rightColor;
+      const choice = await chooseDialog(
+        `Move ${playerName(st.players, id)} to ${teamLabel(toColor)} TEAM?` +
+          (i === 0 ? ' Picked to give the most variation tonight.' : ''),
+        {
+          title: `Teams are ${teams.left.length} vs ${teams.right.length}`,
+          cancelLabel: 'Keep as is',
+          choices: candidates.length > 1 ? [{ label: 'Pick someone else', value: 'next' }] : [],
+          primary: { label: 'Move', value: 'move' },
+        },
+      );
+      if (choice === 'move') movePlayer(id);
+      if (choice !== 'next') return;
+    }
   };
 
   const gkEnabled = settings.goalkeepersEnabled && goalkeepers.length > 0;
