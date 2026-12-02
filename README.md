@@ -18,6 +18,8 @@ works offline once opened.
   winner and a clear pig; afterwards the app goes straight to the stats
 - Dedicated goalkeepers, max score (optionally win by two, capped at 10),
   assists on/off
+- Best of 3 (with max score): the drawn teams play up to three games,
+  swapping ends after each, first to two wins; then a new draw
 - Fast goal registration: tap the scorer, then the assist – it saves
   itself after 5 s (undo for 10 s); add or remove
   players during a game (late joiners get no win credit; leavers keep it

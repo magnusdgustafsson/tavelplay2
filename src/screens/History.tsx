@@ -124,6 +124,7 @@ export function History() {
                   <span className="game-card-title">
                     Game {number}
                     {game.final && ' · Final'}
+                    {game.series && ` · Best of 3 (${game.series.game === 3 ? 'decider' : `game ${game.series.game}`})`}
                   </span>
                   <span className="game-card-score">
                     <TeamDot color={game.colors.left} />

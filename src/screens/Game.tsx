@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Side } from '../domain/types';
+import type { Game as GameT, Side } from '../domain/types';
+import { seriesScoreText, seriesStatus } from '../domain/series';
 import { teamLabel } from '../domain/types';
 import { WIN_BY_TWO_CAP, gameScore, isMaxScoreReached, isPlayingOnForTwo } from '../domain/stats';
 import { playerName, useStore } from '../state/store';
@@ -131,9 +132,21 @@ function UndoToast({ saved, onDone }: { saved: SavedGoal; onDone: () => void }) 
   );
 }
 
+/** "Best of 3 · Game 2 · BLACK 1 – 0 WHITE" */
+export function SeriesLine({ games, id, game }: { games: readonly GameT[]; id: string; game: number }) {
+  const st = seriesStatus(games, id);
+  return (
+    <p className="series-line">
+      Best of 3 · {game === 3 ? 'Decider' : `Game ${game}`}
+      {st && ` · ${seriesScoreText(st)}`}
+    </p>
+  );
+}
+
 export function Game() {
   const game = useStore((s) => s.currentGame);
-  const gameNumber = useStore((s) => s.games.length + 1);
+  const games = useStore((s) => s.games);
+  const gameNumber = games.length + 1;
   const { setScreen, undoGoal, endGame, abandonGame } = useStore.getState();
   const [goalSide, setGoalSide] = useState<Side | null>(null);
   const [saved, setSaved] = useState<SavedGoal | null>(null);
@@ -148,6 +161,7 @@ export function Game() {
   return (
     <div className="screen">
       <h1 className="title">{game.final ? 'Final' : `Game ${gameNumber}`}</h1>
+      {game.series && <SeriesLine games={games} id={game.series.id} game={game.series.game} />}
       <div className="scoreboard">
         <div className="score-team" data-team={game.colors.left}>
           <div className="score-label">{teamLabel(game.colors.left)}</div>

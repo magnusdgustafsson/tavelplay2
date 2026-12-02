@@ -8,6 +8,8 @@ import { addPlayerMessage } from './Entries';
 import { alertDialog, chooseDialog, confirmDialog, showToast } from '../ui/dialogs';
 import { useCountdown } from '../ui/common';
 import { SCENE_MS, ShuffleScene } from '../ui/ShuffleScene';
+import { seriesStatus } from '../domain/series';
+import { SeriesLine } from './Game';
 
 const START_COUNTDOWN = 60;
 const BACK_TO_GAME_COUNTDOWN = 30;
@@ -287,6 +289,8 @@ export function Teams() {
   const previousTeams = useStore((s) => s.previousTeams);
   const finalDraw = useStore((s) => s.finalDraw);
   const players = useStore((s) => s.players);
+  const seriesId = useStore((s) => (s.settings.maxScoreEnabled && s.settings.bestOfThreeEnabled ? s.seriesId : null));
+  const games = useStore((s) => s.games);
   const shuffleNonce = useStore((s) => s.shuffleNonce);
   const editNonce = useStore((s) => s.teamsEditNonce);
   const { setScreen, startGame, rematch, swapSides, finishSession } = useStore.getState();
@@ -316,6 +320,7 @@ export function Teams() {
     <div className="screen">
       <h1 className="title">{inGame ? 'Teams' : finalDraw ? 'Final Game' : 'Team Selection'}</h1>
       {finalDraw && !inGame && <p className="final-info">{finalInfoText(finalDraw, players)}</p>}
+      {!inGame && seriesId && <SeriesLine games={games} id={seriesId} game={(seriesStatus(games, seriesId)?.played ?? 0) + 1} />}
       <div className="teams">
         {phase && <ShuffleScene fading={phase === 'reveal'} />}
         {(['left', 'right'] as const).map((side) => (

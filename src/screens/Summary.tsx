@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Game } from '../domain/types';
+import { seriesScoreText, seriesStatus } from '../domain/series';
 import { teamLabel } from '../domain/types';
 import { decisiveGoalIndex, gameScore } from '../domain/stats';
 import { playerName, useStore } from '../state/store';
@@ -42,7 +43,9 @@ export function Summary() {
   const [finalGame, setFinalGame] = useState(false);
   const game = games[games.length - 1];
   if (!game) return null;
-  const canFinal = games.length >= FINAL_AFTER_GAMES;
+  const series = seriesStatus(games, game.series?.id);
+  const inSeries = !!series && !series.done;
+  const canFinal = games.length >= FINAL_AFTER_GAMES && !inSeries;
   const score = gameScore(game);
 
   return (
@@ -60,6 +63,15 @@ export function Summary() {
             </div>
           ))}
         </div>
+        {series && (
+          <p className="series-banner">
+            {series.done
+              ? series.winner
+                ? `${teamLabel(series.winner)} wins the series ${series.wins[series.winner]}–${series.wins[series.teams.find((c) => c !== series.winner)!]}`
+                : `Series over: ${seriesScoreText(series)}`
+              : `Best of 3: ${seriesScoreText(series)} · ${series.played === 2 ? 'Decider next' : `Game ${series.played + 1} next`}`}
+          </p>
+        )}
         <GoalTimeline game={game} />
       </div>
       <div className="footer">
@@ -74,10 +86,16 @@ export function Summary() {
         <button className="btn btn-secondary" onClick={() => setScreen('history')}>
           View/Edit Games
         </button>
-        {!finalGame && (
-          <button className="btn btn-secondary" onClick={rematchSwapFromSummary} title="Same teams, swapped ends">
-            Rematch + Swap ⇄
+        {inSeries ? (
+          <button className="btn btn-secondary" onClick={() => goToTeamSelection()} title="Stop this series and draw new teams">
+            End Series
           </button>
+        ) : (
+          !finalGame && (
+            <button className="btn btn-secondary" onClick={rematchSwapFromSummary} title="Same teams, swapped ends">
+              Rematch + Swap ⇄
+            </button>
+          )
         )}
         {canFinal && (
           <label className={`final-toggle${finalGame ? ' on' : ''}`}>
@@ -92,9 +110,15 @@ export function Summary() {
             <strong>{finalGame ? 'YES' : 'NO'}</strong>
           </label>
         )}
-        <button className="btn btn-primary" onClick={() => goToTeamSelection(canFinal && finalGame)}>
-          {finalGame ? 'Final Game' : 'Next Game'}
-        </button>
+        {inSeries ? (
+          <button className="btn btn-primary" onClick={rematchSwapFromSummary} title="Same teams, swapped ends">
+            {series!.played === 2 ? 'Decider ⇄' : `Game ${series!.played + 1} ⇄`}
+          </button>
+        ) : (
+          <button className="btn btn-primary" onClick={() => goToTeamSelection(canFinal && finalGame)}>
+            {finalGame ? 'Final Game' : series ? 'New Draw' : 'Next Game'}
+          </button>
+        )}
       </div>
     </div>
   );

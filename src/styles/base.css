@@ -1400,3 +1400,24 @@ input {
   border-color: var(--selected-ring, var(--border-strong));
   box-shadow: var(--selected-glow, none);
 }
+
+/* ---------- Best of 3 ---------- */
+.series-line {
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--accent-text, var(--text));
+  margin-top: -10px;
+}
+
+.series-banner {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--h3-size, 18px);
+  text-transform: var(--title-transform);
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--surface-text, var(--text));
+}

@@ -206,6 +206,18 @@ export function Settings() {
           />
 
           <Toggle
+            label="Best of 3"
+            hint={
+              s.maxScoreEnabled
+                ? 'Same teams for up to 3 games, swapping ends after each game – first to 2 wins'
+                : 'Turn on Max score to use this'
+            }
+            checked={s.bestOfThreeEnabled}
+            disabled={!s.maxScoreEnabled}
+            onChange={(v) => update({ bestOfThreeEnabled: v })}
+          />
+
+          <Toggle
             label="Pig award"
             hint="Given to the player with the fewest wins"
             checked={s.pigAwardEnabled}

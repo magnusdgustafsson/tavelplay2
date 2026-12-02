@@ -26,6 +26,7 @@ import type { PastLineup } from '../domain/teams';
 import { finalDrawRules } from '../domain/awards';
 import type { FinalDraw } from '../domain/awards';
 import { computePlayerStats } from '../domain/stats';
+import { seriesStatus } from '../domain/series';
 import type { ThemeId } from '../themes';
 
 export type Screen =
@@ -55,6 +56,8 @@ interface Data {
   shuffleNonce: number;
   /** Set while the next game is the final: who the draw had to split up. */
   finalDraw: FinalDraw | null;
+  /** Best of 3: the series the current teams belong to. */
+  seriesId: string | null;
   /** Bumped on every manual team edit → UI restarts the start-game countdown. */
   teamsEditNonce: number;
 }
@@ -110,6 +113,7 @@ const initialData = (): Omit<Data, 'recurring' | 'theme' | 'settings'> => ({
   screen: 'entries',
   shuffleNonce: 0,
   finalDraw: null,
+  seriesId: null,
   teamsEditNonce: 0,
 });
 
@@ -243,6 +247,8 @@ export const useStore = create<Store>()(
               rightGkId: s.teams?.rightGkId ?? null,
             };
             if (s.teams) s.previousTeams = JSON.parse(JSON.stringify(s.teams));
+            // A fresh draw starts a new best-of-3 series; the final is a single game.
+            s.seriesId = !final && s.settings.maxScoreEnabled && s.settings.bestOfThreeEnabled ? newId('s-') : null;
             s.finalDraw = final
               ? finalDrawRules(s.players, computePlayerStats(s.players, s.games), active, s.settings.pigAwardEnabled)
               : null;
@@ -316,6 +322,13 @@ export const useStore = create<Store>()(
             const plusMinus = isPlusMinusFair(s.teams.left.length, s.teams.right.length, activePlayers(s).length);
             s.currentGame = createGame(s.teams, s.settings, plusMinus);
             if (s.finalDraw) s.currentGame.final = true;
+            const bestOf3 = s.settings.maxScoreEnabled && s.settings.bestOfThreeEnabled;
+            const series = seriesStatus(s.games, s.seriesId);
+            if (bestOf3 && s.seriesId && !s.finalDraw && !series?.done) {
+              s.currentGame.series = { id: s.seriesId, game: (series?.played ?? 0) + 1 };
+            } else {
+              s.seriesId = null;
+            }
             s.screen = 'game';
           }),
         abandonGame: () =>

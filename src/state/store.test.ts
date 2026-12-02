@@ -1,3 +1,4 @@
+import { seriesStatus } from '../domain/series';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useStore } from './store';
 
@@ -84,5 +85,63 @@ describe('automatic plus/minus', () => {
     expect(start(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']).plusMinus).toBe(false);
     useStore.getState().resetAll();
     expect(start(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L']).plusMinus).toBe(false);
+  });
+});
+
+describe('best of 3', () => {
+  beforeEach(() => {
+    useStore.getState().resetAll();
+    useStore.getState().updateSettings({ maxScoreEnabled: true, maxScore: 1, bestOfThreeEnabled: true });
+    for (const n of ['A', 'B', 'C', 'D', 'E', 'F']) useStore.getState().addPlayer(n);
+  });
+  /** Play one game won by the team with this colour. */
+  const play = (winnerColor: string) => {
+    useStore.getState().startGame();
+    const g = useStore.getState().currentGame!;
+    const side = g.colors.left === winnerColor ? 'left' : 'right';
+    useStore.getState().registerGoal(side, g.teams[side][0], null);
+    useStore.getState().endGame();
+    return useStore.getState().games[useStore.getState().games.length - 1];
+  };
+
+  it('2–0: same teams with swapped ends, then a new draw starts a new series', () => {
+    useStore.getState().goToTeamSelection();
+    const g1 = play('black');
+    expect(g1.series).toEqual({ id: expect.any(String), game: 1 });
+    useStore.getState().rematchSwapFromSummary();
+    const t = useStore.getState().teams!;
+    expect(t.left).toEqual(g1.teams.right);
+    expect(t.right).toEqual(g1.teams.left);
+    const g2 = play('black');
+    expect(g2.series).toEqual({ id: g1.series!.id, game: 2 });
+    expect(g2.colors).toEqual({ left: g1.colors.right, right: g1.colors.left });
+    expect(seriesStatus(useStore.getState().games, g1.series!.id)).toMatchObject({ done: true, winner: 'black', played: 2 });
+    useStore.getState().goToTeamSelection();
+    const g3 = play('black');
+    expect(g3.series!.id).not.toBe(g1.series!.id);
+    expect(g3.series!.game).toBe(1);
+  });
+
+  it('1–1 goes to a decider, swapping ends again', () => {
+    useStore.getState().goToTeamSelection();
+    const g1 = play('black');
+    useStore.getState().rematchSwapFromSummary();
+    play('white');
+    useStore.getState().rematchSwapFromSummary();
+    const g3 = play('white');
+    expect(g3.series!.game).toBe(3);
+    expect(g3.colors).toEqual(g1.colors);
+    expect(seriesStatus(useStore.getState().games, g1.series!.id)).toMatchObject({ done: true, winner: 'white', played: 3 });
+  });
+
+  it('needs max score, and the final is never part of a series', () => {
+    useStore.getState().updateSettings({ maxScoreEnabled: false });
+    useStore.getState().goToTeamSelection();
+    expect(play('black').series).toBeUndefined();
+    useStore.getState().updateSettings({ maxScoreEnabled: true });
+    useStore.getState().goToTeamSelection(true);
+    const fin = play('black');
+    expect(fin.final).toBe(true);
+    expect(fin.series).toBeUndefined();
   });
 });

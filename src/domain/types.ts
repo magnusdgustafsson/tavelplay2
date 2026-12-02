@@ -72,6 +72,8 @@ export interface Game {
   winByTwo?: boolean;
   /** The final game of the session. */
   final?: boolean;
+  /** Part of a best-of-3 series: which series and which game (1–3). */
+  series?: { id: string; game: number };
   plusMinus: boolean;
   /** playerId → goal index when they joined (0 = from the start). */
   joinedAtGoal: Record<string, number>;
@@ -87,6 +89,8 @@ export interface Settings {
   maxScoreEnabled: boolean;
   maxScore: number;
   winByTwoEnabled: boolean;
+  /** Best-of-3 series (needs max score). */
+  bestOfThreeEnabled: boolean;
   pigAwardEnabled: boolean;
   randomTeamsEnabled: boolean;
   goalkeepersEnabled: boolean;
@@ -99,6 +103,7 @@ export const DEFAULT_SETTINGS: Settings = {
   maxScoreEnabled: false,
   maxScore: 5,
   winByTwoEnabled: false,
+  bestOfThreeEnabled: false,
   pigAwardEnabled: true,
   randomTeamsEnabled: true,
   goalkeepersEnabled: false,
