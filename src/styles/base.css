@@ -1421,3 +1421,19 @@ input {
   background: var(--surface);
   color: var(--surface-text, var(--text));
 }
+
+/* Goalkeeper button in the goal dialog */
+.gk-tile .goal-tile-name {
+  font-size: 0.85em;
+}
+
+.gk-tile-sub {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

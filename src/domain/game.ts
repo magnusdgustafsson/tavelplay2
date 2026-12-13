@@ -39,10 +39,16 @@ export function addGoal(
   assistId: string | null,
 ): boolean {
   if (isMaxScoreReached(game)) return false;
-  if (!game.teams[side].includes(scorerId)) return false;
+  if (!onSide(game, side).includes(scorerId)) return false;
   const assist = assistId && assistId !== scorerId ? assistId : null;
   game.goals.push({ side, scorerId, assistId: assist, at: Date.now() });
   return true;
+}
+
+/** Who can score or assist for a side: its players plus its goalkeeper. */
+export function onSide(game: Game, side: Side): string[] {
+  const gk = side === 'left' ? game.teams.leftGkId : game.teams.rightGkId;
+  return gk ? [...game.teams[side], gk] : [...game.teams[side]];
 }
 
 export function undoLastGoal(game: Game): boolean {

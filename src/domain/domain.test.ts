@@ -383,3 +383,42 @@ describe('balancing after someone leaves', () => {
     expect(order.sort()).toEqual(['C', 'D']);
   });
 });
+
+describe('goalkeeper goals and assists', () => {
+  const gks = [{ id: 'G1', name: 'Kalle' }, { id: 'G2', name: 'Märta' }];
+  const withGk = (goals: [Side, string, string?][]) => {
+    const g = createGame({ left: ['A', 'B'], right: ['C', 'D'], leftGkId: 'G1', rightGkId: 'G2' }, { ...DEFAULT_SETTINGS, goalkeepersEnabled: true }, false);
+    for (const [side, scorer, assist] of goals) expect(addGoal(g, side, scorer, assist ?? null)).toBe(true);
+    g.endedAt = 1;
+    return g;
+  };
+
+  it('a goalkeeper can assist and score for their own side only', () => {
+    const g = withGk([['left', 'A', 'G1'], ['left', 'G1', 'B']]);
+    expect(addGoal(g, 'left', 'G2', null)).toBe(false); // other side's goalkeeper
+    const s = computeGoalkeeperStats(gks, [g]);
+    expect(s.get('G1')).toMatchObject({ assists: 1, goals: 1 });
+    expect(s.get('G2')).toMatchObject({ assists: 0, goals: 0 });
+  });
+
+  it('goalkeeper points do not count for field players or their awards', () => {
+    const g = withGk([['left', 'A', 'G1']]);
+    const ps = players(['A', 'B', 'C', 'D']);
+    const st = computePlayerStats(ps, [g]);
+    expect(st.get('A')).toMatchObject({ goals: 1, points: 1 });
+    expect([...st.values()].reduce((n, x) => n + x.assists, 0)).toBe(0);
+  });
+
+  it('assists break a tie for best goalkeeper', () => {
+    // Three games each, same wins / goals against / clean sheets; G1 has an assist.
+    const games = [0, 1, 2].map((i) => {
+      const g = createGame({ left: ['A', 'B'], right: ['C', 'D'], leftGkId: 'G1', rightGkId: 'G2' }, { ...DEFAULT_SETTINGS, goalkeepersEnabled: true }, false);
+      if (i === 0) { addGoal(g, 'left', 'A', 'G1'); addGoal(g, 'right', 'C', null); }
+      g.endedAt = 1;
+      return g;
+    });
+    const s = computeGoalkeeperStats(gks, games);
+    expect(s.get('G1')!.wins).toBe(s.get('G2')!.wins);
+    expect(bestGoalkeeperIds(gks, s)).toEqual(['G1']);
+  });
+});

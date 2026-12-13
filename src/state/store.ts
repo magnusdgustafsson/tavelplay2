@@ -450,6 +450,13 @@ export const useStore = create<Store>()(
   ),
 );
 
+/** Name of a player or a goalkeeper (goalkeepers get a 🧤). */
+export function personName(players: readonly Player[], goalkeepers: readonly Goalkeeper[], id: string | null): string {
+  if (!id) return '';
+  const gk = goalkeepers.find((g) => g.id === id);
+  return gk ? `${gk.name} 🧤` : playerName(players, id);
+}
+
 export function playerName(players: readonly Player[], id: string | null): string {
   if (!id) return '';
   return players.find((p) => p.id === id)?.name ?? 'Unknown';

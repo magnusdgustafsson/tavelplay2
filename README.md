@@ -26,6 +26,9 @@ works offline once opened.
   if they stayed through their team's 2nd goal)
 - Automatic plus/minus whenever it is fair: equal teams of 3–5 players
   and nobody on the bench (6, 8 or 10 players)
+- Goalkeepers can be credited with assists (and goals) via a 🧤 Goalkeeper
+  button; they get their own G/A columns and assists break ties for best
+  goalkeeper
 - Decisive goals ⚡, hattricks 🎩, MVP, best defender, best goalkeeper,
   most wins/points/goals/assists and the pig award
 - Game history with editing and deleting – all stats are recalculated

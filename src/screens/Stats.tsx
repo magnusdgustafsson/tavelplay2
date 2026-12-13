@@ -57,6 +57,7 @@ export function Stats() {
   const bestGk = new Set(bestGoalkeeperIds(goalkeepers, gkStats));
   const hasGk = settings.goalkeepersEnabled && goalkeepers.length > 0;
   const showGk = view === 'gk' && hasGk;
+  const gkGoals = [...gkStats.values()].some((x) => x.goals > 0);
   const gkRows = [...goalkeepers]
     .map((gk) => ({ gk, s: gkStats.get(gk.id)! }))
     .sort((a, b) => compareGoalkeepers(a.s, b.s) || a.gk.name.localeCompare(b.gk.name));
@@ -80,6 +81,8 @@ export function Stats() {
                   <th className="num">GW/GP</th>
                   <th className="num">GA</th>
                   <th className="num">CS</th>
+                  {gkGoals && <th className="num">G</th>}
+                  <th className="num">A</th>
                 </tr>
               </thead>
               <tbody>
@@ -95,6 +98,8 @@ export function Stats() {
                     </td>
                     <td className="num">{s.goalsConceded}</td>
                     <td className="num">{s.cleanSheets}</td>
+                    {gkGoals && <td className="num">{s.goals}</td>}
+                    <td className="num">{s.assists}</td>
                   </tr>
                 ))}
               </tbody>

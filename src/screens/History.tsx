@@ -3,13 +3,14 @@ import type { Game, Goal, Side } from '../domain/types';
 import { teamLabel } from '../domain/types';
 import { gameScore } from '../domain/stats';
 import { gameParticipants, sideOfParticipant } from '../domain/game';
-import { playerName, useStore } from '../state/store';
+import { personName, useStore } from '../state/store';
 import { confirmDialog, showToast } from '../ui/dialogs';
 import { TeamDot } from '../ui/common';
 import { GoalTimeline } from './Summary';
 
 function GameEditor({ game, onDone }: { game: Game; onDone: () => void }) {
   const players = useStore((s) => s.players);
+  const goalkeepers = useStore((s) => s.goalkeepers);
   const updateGameGoals = useStore((s) => s.updateGameGoals);
   const [goals, setGoals] = useState<Goal[]>(() => game.goals.map((g) => ({ ...g })));
   const participants = gameParticipants(game);
@@ -21,11 +22,15 @@ function GameEditor({ game, onDone }: { game: Game; onDone: () => void }) {
   const options = (ids: string[]) =>
     ids.map((id) => (
       <option key={id} value={id}>
-        {playerName(players, id)}
+        {personName(players, goalkeepers, id)}
       </option>
     ));
 
-  const sideIds = (side: Side) => participants.filter((id) => sideOfParticipant(game, id) === side);
+  const sideIds = (side: Side) => {
+    const ids = participants.filter((id) => sideOfParticipant(game, id) === side);
+    const gk = side === 'left' ? game.teams.leftGkId : game.teams.rightGkId;
+    return gk ? [...ids, gk] : ids;
+  };
 
   return (
     <div className="list">

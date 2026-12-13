@@ -119,6 +119,9 @@ export interface GoalkeeperStats {
   wins: number;
   goalsConceded: number;
   cleanSheets: number;
+  /** Goals and assists by the goalkeeper themselves. */
+  goals: number;
+  assists: number;
 }
 
 function emptyPlayerStats(): PlayerStats {
@@ -244,7 +247,7 @@ export function computeGoalkeeperStats(
 ): Map<string, GoalkeeperStats> {
   const stats = new Map<string, GoalkeeperStats>();
   for (const gk of goalkeepers) {
-    stats.set(gk.id, { games: 0, wins: 0, goalsConceded: 0, cleanSheets: 0 });
+    stats.set(gk.id, { games: 0, wins: 0, goalsConceded: 0, cleanSheets: 0, goals: 0, assists: 0 });
   }
   for (const game of games) {
     const score = gameScore(game);
@@ -258,6 +261,12 @@ export function computeGoalkeeperStats(
       s.goalsConceded += conceded;
       if (conceded === 0) s.cleanSheets++;
       if (winner === side) s.wins++;
+    }
+    for (const goal of game.goals) {
+      const scorer = stats.get(goal.scorerId);
+      if (scorer) scorer.goals++;
+      const assister = goal.assistId ? stats.get(goal.assistId) : undefined;
+      if (assister) assister.assists++;
     }
   }
   return stats;
@@ -283,13 +292,14 @@ export function goalsAgainstPerGame(s: GoalkeeperStats): number {
   return s.games > 0 ? s.goalsConceded / s.games : Number.POSITIVE_INFINITY;
 }
 
-/** Goalkeeper order: wins → fewest goals against per game → clean sheets. */
+/** Goalkeeper order: wins → fewest goals against per game → clean sheets → assists. */
 export function compareGoalkeepers(a: GoalkeeperStats, b: GoalkeeperStats): number {
   if (a.wins !== b.wins) return b.wins - a.wins;
   const ga = goalsAgainstPerGame(a);
   const gb = goalsAgainstPerGame(b);
   if (ga !== gb) return ga - gb;
-  return b.cleanSheets - a.cleanSheets;
+  if (a.cleanSheets !== b.cleanSheets) return b.cleanSheets - a.cleanSheets;
+  return b.assists - a.assists;
 }
 
 /** Wins per team colour across the session. */

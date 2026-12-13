@@ -3,12 +3,13 @@ import type { Game } from '../domain/types';
 import { seriesScoreText, seriesStatus } from '../domain/series';
 import { teamLabel } from '../domain/types';
 import { decisiveGoalIndex, gameScore } from '../domain/stats';
-import { playerName, useStore } from '../state/store';
+import { personName, useStore } from '../state/store';
 import { confirmDialog } from '../ui/dialogs';
 import { TeamDot } from '../ui/common';
 
 export function GoalTimeline({ game }: { game: Game }) {
   const players = useStore((s) => s.players);
+  const goalkeepers = useStore((s) => s.goalkeepers);
   const decisive = decisiveGoalIndex(game);
   if (game.goals.length === 0) return <p className="empty">No goals scored in this game.</p>;
   const running = { left: 0, right: 0 };
@@ -23,9 +24,9 @@ export function GoalTimeline({ game }: { game: Game }) {
             </span>
             <TeamDot color={game.colors[goal.side]} />
             <span>
-              <strong>{playerName(players, goal.scorerId)}</strong>
+              <strong>{personName(players, goalkeepers, goal.scorerId)}</strong>
               {i === decisive && ' ⚡'}
-              {goal.assistId && <span className="muted"> (assist: {playerName(players, goal.assistId)})</span>}
+              {goal.assistId && <span className="muted"> (assist: {personName(players, goalkeepers, goal.assistId)})</span>}
             </span>
           </div>
         );

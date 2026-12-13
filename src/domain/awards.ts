@@ -179,7 +179,8 @@ export function bestGoalkeeperIds(
       (e) =>
         e.s.wins === best.s.wins &&
         goalsAgainstPerGame(e.s) === goalsAgainstPerGame(best.s) &&
-        e.s.cleanSheets === best.s.cleanSheets,
+        e.s.cleanSheets === best.s.cleanSheets &&
+        e.s.assists === best.s.assists,
     )
     .map((e) => e.id);
 }

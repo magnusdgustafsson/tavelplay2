@@ -3,7 +3,7 @@ import type { Game as GameT, Side } from '../domain/types';
 import { seriesScoreText, seriesStatus } from '../domain/series';
 import { teamLabel } from '../domain/types';
 import { WIN_BY_TWO_CAP, gameScore, isMaxScoreReached, isPlayingOnForTwo } from '../domain/stats';
-import { playerName, useStore } from '../state/store';
+import { personName, playerName, useStore } from '../state/store';
 import { confirmDialog } from '../ui/dialogs';
 import { useWakeLock } from '../ui/common';
 
@@ -26,6 +26,7 @@ interface SavedGoal {
 function GoalModal({ side, onClose, onSaved }: { side: Side; onClose: () => void; onSaved: (g: SavedGoal) => void }) {
   const game = useStore((s) => s.currentGame)!;
   const players = useStore((s) => s.players);
+  const goalkeepers = useStore((s) => s.goalkeepers);
   const assistsEnabled = useStore((s) => s.settings.assistsEnabled);
   const registerGoal = useStore((s) => s.registerGoal);
   const [scorer, setScorer] = useState<string | null>(null);
@@ -33,13 +34,17 @@ function GoalModal({ side, onClose, onSaved }: { side: Side; onClose: () => void
   const [tapKey, setTapKey] = useState(0); // restarts the save timer
 
   const ids = game.teams[side];
+  const gkId = side === 'left' ? game.teams.leftGkId : game.teams.rightGkId;
+  const gk = gkId ? goalkeepers.find((g) => g.id === gkId) : undefined;
+  const tiles = gk ? [...ids, gk.id] : ids;
 
   const save = (scorerId: string, assistId: string | null) => {
     registerGoal(side, scorerId, assistId);
     const g = useStore.getState().currentGame;
     if (g) {
       const s = gameScore(g);
-      const who = playerName(players, scorerId) + (assistId ? ` (${playerName(players, assistId)})` : '');
+      const name = (id: string) => personName(players, goalkeepers, id);
+      const who = name(scorerId) + (assistId ? ` (${name(assistId)})` : '');
       onSaved({ text: `${s.left}–${s.right} · ${who}`, goalCount: g.goals.length });
     }
     onClose();
@@ -76,14 +81,26 @@ function GoalModal({ side, onClose, onSaved }: { side: Side; onClose: () => void
       <div className="modal goal-modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()} data-team={game.colors[side]}>
         <h2>{teamLabel(game.colors[side])} TEAM GOAL</h2>
         <p className="goal-hint">{hint}</p>
-        <div className={`goal-tiles${ids.length > 9 ? ' dense' : ''}`}>
-          {ids.map((id) => {
+        <div className={`goal-tiles${tiles.length > 9 ? ' dense' : ''}`}>
+          {tiles.map((id) => {
             const role = id === scorer ? 'goal' : id === assist ? 'assist' : scorer ? 'candidate' : '';
             return (
-              <button key={id} type="button" className={`goal-tile ${role}`} onClick={() => tap(id)}>
+              <button
+                key={id}
+                type="button"
+                className={`goal-tile ${role}${gk && id === gk.id ? ' gk-tile' : ''}`}
+                onClick={() => tap(id)}
+              >
                 {role === 'goal' && <span className="goal-tag">GOAL</span>}
                 {role === 'assist' && <span className="goal-tag">ASSIST</span>}
-                <span className="goal-tile-name">{playerName(players, id)}</span>
+                {gk && id === gk.id ? (
+                  <>
+                    <span className="goal-tile-name">🧤 Goalkeeper</span>
+                    <span className="gk-tile-sub">{gk.name}</span>
+                  </>
+                ) : (
+                  <span className="goal-tile-name">{playerName(players, id)}</span>
+                )}
               </button>
             );
           })}
