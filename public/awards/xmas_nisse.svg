@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <defs>
+    <radialGradient id="nisO" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#66FF66"/><stop offset="1" stop-color="#00A86B"/></radialGradient>
+    <radialGradient id="nisI" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="#3DFFB2"/><stop offset="1" stop-color="#007A8A"/></radialGradient>
+    <pattern id="nisD" width="2" height="2" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="1" height="1" fill="#FFFFFF" opacity="0.10"/><rect x="1" y="1" width="1" height="1" fill="#FFFFFF" opacity="0.10"/></pattern>
+  </defs>
+  <circle cx="16" cy="16" r="15" fill="url(#nisO)" stroke="#004400" stroke-width="2"/>
+  <circle cx="16" cy="16" r="12" fill="url(#nisI)" stroke="#004400" stroke-width="1"/>
+  <circle cx="16" cy="16" r="12" fill="url(#nisD)"/>
+  <path d="M9 14 L14 6 L20 5 L24 8 L21 9 L19 8 L21 14 Z" fill="#DD0000" stroke="#004400" stroke-width="1"/>
+  <rect x="22" y="7" width="3" height="3" fill="#FFFFFF" stroke="#004400" stroke-width="1"/>
+  <rect x="8" y="13" width="15" height="3" fill="#FFFFFF" stroke="#004400" stroke-width="1"/>
+  <rect x="10" y="16" width="11" height="7" fill="#F6C9A0" stroke="#004400" stroke-width="1"/>
+  <rect x="8" y="17" width="2" height="3" fill="#F6C9A0" stroke="#004400" stroke-width="1"/>
+  <rect x="21" y="17" width="2" height="3" fill="#F6C9A0" stroke="#004400" stroke-width="1"/>
+  <rect x="12" y="18" width="2" height="2" fill="#000"/><rect x="17" y="18" width="2" height="2" fill="#000"/>
+  <rect x="11" y="20" width="2" height="1" fill="#FF8A8A"/><rect x="18" y="20" width="2" height="1" fill="#FF8A8A"/>
+  <rect x="14" y="21" width="3" height="1" fill="#7A2A10"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <defs>
+    <radialGradient id="snoO" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#F0F4FF"/><stop offset="1" stop-color="#7A828C"/></radialGradient>
+    <radialGradient id="snoI" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="#D0D6E0"/><stop offset="1" stop-color="#555B66"/></radialGradient>
+    <pattern id="snoD" width="2" height="2" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="1" height="1" fill="#FFFFFF" opacity="0.10"/><rect x="1" y="1" width="1" height="1" fill="#FFFFFF" opacity="0.10"/></pattern>
+  </defs>
+  <circle cx="16" cy="16" r="15" fill="url(#snoO)" stroke="#1A1C22" stroke-width="2"/>
+  <circle cx="16" cy="16" r="12" fill="url(#snoI)" stroke="#1A1C22" stroke-width="1"/>
+  <circle cx="16" cy="16" r="12" fill="url(#snoD)"/>
+  <rect x="12" y="5" width="8" height="5" fill="#1A1A1A" stroke="#1A1C22" stroke-width="1"/>
+  <rect x="10" y="10" width="12" height="2" fill="#1A1A1A" stroke="#1A1C22" stroke-width="1"/>
+  <rect x="12" y="9" width="8" height="1" fill="#DD0000"/>
+  <circle cx="16" cy="15" r="4" fill="#FFFFFF" stroke="#1A1C22" stroke-width="1"/>
+  <circle cx="16" cy="23" r="5" fill="#FFFFFF" stroke="#1A1C22" stroke-width="1"/>
+  <rect x="14" y="14" width="1" height="1" fill="#000"/><rect x="17" y="14" width="1" height="1" fill="#000"/>
+  <rect x="16" y="16" width="3" height="1" fill="#FF8A00"/>
+  <rect x="11" y="18" width="10" height="2" fill="#DD0000" stroke="#7A0000" stroke-width="0.5"/>
+  <rect x="16" y="22" width="1" height="1" fill="#000"/><rect x="16" y="25" width="1" height="1" fill="#000"/>
+</svg>

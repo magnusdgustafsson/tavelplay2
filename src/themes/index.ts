@@ -15,6 +15,11 @@ export const THEMES: { id: ThemeId; name: string; description: string; logo: str
 /** Seasonal themes can rename awards and swap their icons. */
 export const THEME_AWARDS: Partial<Record<ThemeId, Record<string, { icon: string; name: string }>>> = {
   xmas: {
+    crown: { icon: 'xmas_tomtefar', name: 'Tomtefar (Most Wins)' },
+    assist: { icon: 'xmas_nisse', name: 'Tomtenisse (Most Assists)' },
+    best_def: { icon: 'xmas_snogubbe', name: 'Snögubben (Best Defender)' },
+    mvp: { icon: 'xmas_jultomten', name: 'Jultomten (MVP)' },
+    best_gk: { icon: 'xmas_grinchen', name: 'Grinchen (Best Goalkeeper)' },
     pig: { icon: 'xmas_ham', name: 'Julskinka (Pig)' },
     star: { icon: 'xmas_star', name: 'Stjärngosse (Most Points)' },
     bullseye: { icon: 'xmas_rudolf', name: 'Rudolf (Most Goals)' },
