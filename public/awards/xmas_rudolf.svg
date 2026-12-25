@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <defs>
+    <radialGradient id="rudO" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#FF6B6B"/><stop offset="1" stop-color="#CC0000"/></radialGradient>
+    <radialGradient id="rudI" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="#FF4D4D"/><stop offset="1" stop-color="#990000"/></radialGradient>
+    <pattern id="rudD" width="2" height="2" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="1" height="1" fill="#FFFFFF" opacity="0.10"/><rect x="1" y="1" width="1" height="1" fill="#FFFFFF" opacity="0.10"/></pattern>
+  </defs>
+  <circle cx="16" cy="16" r="15" fill="url(#rudO)" stroke="#8B0000" stroke-width="2"/>
+  <circle cx="16" cy="16" r="12" fill="url(#rudI)" stroke="#8B0000" stroke-width="1"/>
+  <circle cx="16" cy="16" r="12" fill="url(#rudD)"/>
+  <!-- antlers -->
+  <path d="M10 6 v4 h2 v-2 h1 v4" fill="none" stroke="#5A3410" stroke-width="1.5"/>
+  <path d="M22 6 v4 h-2 v-2 h-1 v4" fill="none" stroke="#5A3410" stroke-width="1.5"/>
+  <!-- head -->
+  <path d="M11 13 h10 v6 l-2 4 h-6 l-2 -4 z" fill="#A0602A" stroke="#3A1E08" stroke-width="1"/>
+  <rect x="9" y="13" width="2" height="2" fill="#A0602A" stroke="#3A1E08" stroke-width="1"/>
+  <rect x="21" y="13" width="2" height="2" fill="#A0602A" stroke="#3A1E08" stroke-width="1"/>
+  <rect x="13" y="15" width="2" height="2" fill="#000"/><rect x="17" y="15" width="2" height="2" fill="#000"/>
+  <rect x="13" y="15" width="1" height="1" fill="#FFF"/><rect x="17" y="15" width="1" height="1" fill="#FFF"/>
+  <!-- red nose -->
+  <rect x="14" y="20" width="4" height="3" fill="#FF2020" stroke="#7A0000" stroke-width="1"/>
+  <rect x="14" y="20" width="1" height="1" fill="#FFB0B0"/>
+</svg>
