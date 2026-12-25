@@ -48,7 +48,7 @@ export const THEME_AWARDS: Partial<Record<AppliedTheme, Record<string, { icon: s
     crown: { icon: 'xmas_tomtefar', name: 'Tomtefar (Most Wins)' },
     assist: { icon: 'xmas_nisse', name: 'Tomtenisse (Most Assists)' },
     best_def: { icon: 'xmas_snogubbe', name: 'Snögubben (Best Defender)' },
-    mvp: { icon: 'xmas_jultomten', name: 'Jultomten (MVP)' },
+    mvp: { icon: 'xmas_mcclane', name: 'John McClane (MVP)' },
     best_gk: { icon: 'xmas_grinchen', name: 'Grinchen (Best Goalkeeper)' },
     pig: { icon: 'xmas_ham', name: 'Julskinka (Pig)' },
     star: { icon: 'xmas_star', name: 'Stjärngosse (Most Points)' },
