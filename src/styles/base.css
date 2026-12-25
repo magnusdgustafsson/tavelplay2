@@ -1437,3 +1437,11 @@ input {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.theme-preview-xmas {
+  background: #1b2a6b;
+  color: #eeee77;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  text-shadow: 2px 2px 0 #880000;
+}

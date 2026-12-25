@@ -4,6 +4,7 @@ import type { TeamColor } from '../domain/types';
 import { teamLabel } from '../domain/types';
 import { computePlayerStats } from '../domain/stats';
 import { useStore } from '../state/store';
+import { THEME_AWARDS } from '../themes';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -12,7 +13,17 @@ export function asset(path: string) {
 }
 
 export function AwardIcon({ id, title }: { id: AwardId; title?: string }) {
-  return <img className="award" src={asset(`awards/${id}.svg`)} alt={title ?? id} title={title} draggable={false} />;
+  const theme = useStore((s) => s.theme);
+  const o = THEME_AWARDS[theme]?.[id];
+  const icon = o?.icon ?? id;
+  const label = o ? o.name : title;
+  return <img className="award" src={asset(`awards/${icon}.svg`)} alt={label ?? id} title={label} draggable={false} />;
+}
+
+/** The award's name in the current theme (e.g. "Julskinka" in the Christmas theme). */
+export function useAwardName() {
+  const theme = useStore((s) => s.theme);
+  return (id: string, fallback: string) => THEME_AWARDS[theme]?.[id]?.name ?? fallback;
 }
 
 export function TeamDot({ color }: { color: TeamColor }) {

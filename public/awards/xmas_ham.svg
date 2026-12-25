@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <circle cx="16" cy="16" r="15" fill="#1f7a3a" stroke="#052b14" stroke-width="2"/>
+  <circle cx="16" cy="16" r="12" fill="#2e9a4c" stroke="#052b14" stroke-width="1"/>
+  <!-- bone -->
+  <rect x="20" y="7" width="3" height="7" fill="#fff8e8" stroke="#3a2a10" stroke-width="1"/>
+  <rect x="19" y="5" width="5" height="3" fill="#fff8e8" stroke="#3a2a10" stroke-width="1"/>
+  <!-- ham -->
+  <path d="M7 16 L9 12 L14 10 L20 12 L24 15 L24 20 L20 24 L12 24 L8 21 Z" fill="#e88a6a" stroke="#3a1a10" stroke-width="1"/>
+  <path d="M9 15 L12 12 L17 11 L21 13 L22 16 L20 18 L13 18 L10 17 Z" fill="#c9562f"/>
+  <!-- mustard crust + cloves -->
+  <rect x="11" y="13" width="1" height="1" fill="#ffe14d"/><rect x="14" y="12" width="1" height="1" fill="#ffe14d"/>
+  <rect x="17" y="13" width="1" height="1" fill="#ffe14d"/><rect x="13" y="15" width="1" height="1" fill="#ffe14d"/>
+  <rect x="16" y="15" width="1" height="1" fill="#ffe14d"/><rect x="19" y="15" width="1" height="1" fill="#ffe14d"/>
+  <rect x="12" y="20" width="8" height="1" fill="#ffd0c0" opacity="0.7"/>
+</svg>

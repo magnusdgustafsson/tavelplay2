@@ -2,7 +2,7 @@ import { LEGEND, LEGEND_GK } from '../domain/awards';
 import { sortedStandings } from '../domain/stats';
 import { useStore } from '../state/store';
 import { themeInfo } from '../themes';
-import { AwardIcon, asset, usePlayerStats, usePlusMinusActive } from './common';
+import { AwardIcon, asset, useAwardName, usePlayerStats, usePlusMinusActive } from './common';
 
 export function Sidebar() {
   const screen = useStore((s) => s.screen);
@@ -12,6 +12,7 @@ export function Sidebar() {
   const stats = usePlayerStats();
   const plusMinus = usePlusMinusActive();
   const showLegend = screen === 'stats';
+  const awardName = useAwardName();
 
   return (
     <aside className="sidebar">
@@ -22,7 +23,7 @@ export function Sidebar() {
             {[...LEGEND, ...(gkEnabled ? LEGEND_GK : [])].map((l) => (
               <div className="legend-item" key={l.icon}>
                 <AwardIcon id={l.icon} title={l.name} />
-                <span>{l.name}</span>
+                <span>{awardName(l.icon, l.name)}</span>
               </div>
             ))}
           </div>

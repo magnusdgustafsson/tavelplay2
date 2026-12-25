@@ -1,0 +1,233 @@
+/* Jul (sketch) – C64 with a Christmas twist. */
+[data-theme='xmas'] {
+  --bg: #606060;
+  --text: #000000;
+  --text-muted: #2b2b2b;
+  --title-color: #000000;
+  --accent: #00ffff;
+  --divider: #d0d0d0;
+
+  --sidebar-bg: #a0a0a0;
+  --sidebar-text: #000000;
+  --sidebar-line: #707070;
+
+  --surface: #a0a0a0;
+  --surface-text: #000000;
+  --surface-muted: #2b2b2b;
+  --border-strong: #404040;
+  --border-width: 2px;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+
+  --font-display: 'Press Start 2P', 'Courier New', monospace;
+  --font-body: 'JetBrains Mono', 'Courier New', monospace;
+  --font-names: 'JetBrains Mono', 'Courier New', monospace;
+  --body-weight: 700;
+  --names-weight: 800;
+  --font-button: Arial, Helvetica, sans-serif;
+  --font-score: 'Press Start 2P', 'Courier New', monospace;
+  --font-input: 'JetBrains Mono', 'Courier New', monospace;
+  --title-size: 24px;
+  --title-transform: none;
+  --title-spacing: 0;
+  --sidebar-title-size: 14px;
+  --team-title-size: 18px;
+  --h3-size: 13px;
+  --modal-title-size: 16px;
+  --score-label-size: 20px;
+  --score-weight: 400;
+  --score-size: clamp(80px, 16vh, 150px);
+  --final-score-size: 72px;
+  --goal-btn-size: 22px;
+  --standings-size: 21px;
+  --legend-size: 14px;
+  --team-name-max: 28px;
+
+  --primary-bg: #00ffff;
+  --primary-text: #000000;
+  --secondary-bg: #606060;
+  --secondary-text: #ffffff;
+  --danger-bg: #8b2a2a;
+  --danger-text: #ffffff;
+  --goal-btn-bg: #00ff00;
+  --goal-btn-text: #000000;
+  --assist-btn-bg: #ffff00;
+  --assist-btn-text: #000000;
+  --selected-ring: #000000;
+
+  --input-bg: #d0d0d0;
+  --input-text: #000000;
+  --focus: #00ffff;
+  --switch-off: #606060;
+  --switch-on: #00c8c8;
+  --switch-knob: #e8e8e8;
+
+  --table-head-bg: #333333;
+  --table-head-text: #ffffff;
+  --table-line: #606060;
+  --table-stripe: #d0d0d0;
+
+  --overlay: rgba(0, 0, 0, 0.5);
+  --toast-bg: #000000;
+  --toast-text: #00ffff;
+}
+
+[data-theme='xmas'] body {
+  -webkit-font-smoothing: none;
+  image-rendering: pixelated;
+}
+
+[data-theme='xmas'] .standings td,
+[data-theme='xmas'] .stats-table td {
+  font-weight: 700;
+}
+
+
+/* Tokens that depend on the team colour are resolved per team element. */
+[data-theme='xmas'] [data-team] {
+  --score-color: var(--team-bg);
+  --score-label-color: var(--team-bg);
+}
+
+[data-theme='xmas'] .shuffle-scene {
+  --ss-shirt: #00ffff;
+  --ss-pants: #202020;
+  --ss-outline: #000;
+}
+
+[data-theme='xmas'] .shuffle-scene svg {
+  shape-rendering: crispEdges;
+}
+
+[data-theme='xmas'] .chip.on {
+  --chip-on-border: #000;
+}
+
+/* ---------- Christmas overrides (C64 palette) ---------- */
+[data-theme='xmas'] {
+  --bg: #1b2a6b;            /* C64 dark blue night */
+  --text: #ffffff;
+  --text-muted: #cfd6ff;
+  --title-color: #ffffff;
+  --title-shadow: 3px 3px 0 #880000;
+  --accent: #eeee77;        /* C64 yellow – gold */
+  --divider: #eeee77;
+
+  --sidebar-bg: #880000;    /* C64 red */
+  --sidebar-text: #ffffff;
+  --sidebar-line: #b03030;
+
+  --surface: #0f5a2e;       /* pine green */
+  --surface-text: #ffffff;
+  --surface-muted: #cfe8d0;
+  --border-strong: #052b14;
+
+  --primary-bg: #aaff66;    /* C64 light green */
+  --primary-text: #052b14;
+  --secondary-bg: #880000;
+  --secondary-text: #ffffff;
+  --btn-border: #2a0000;
+
+  --input-bg: #f4f4f4;
+  --input-text: #000;
+  --focus: #eeee77;
+  --switch-on: #aaff66;
+
+  --table-head-bg: #052b14;
+  --table-head-text: #eeee77;
+  --table-line: #b03030;
+  --table-stripe: #9a1010;
+
+  --chip-bg: #f4f4f4;
+  --chip-text: #052b14;
+  --toast-bg: #052b14;
+  --toast-text: #eeee77;
+  --overlay: rgba(5, 10, 40, 0.6);
+}
+
+/* Falling pixel snow */
+[data-theme='xmas'] .app::before,
+[data-theme='xmas'] .app::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  pointer-events: none;
+  z-index: 50;
+  animation: xmas-snow 22s linear infinite;
+}
+[data-theme='xmas'] .app::before { box-shadow: 483px -510px 0 1px #fff, 811px -330px 0 1px #fff, 136px -800px 0 0 #fff, 592px -1px 0 0 #fff, 120px -593px 0 0 #fff, 737px -537px 0 0 #fff, 217px -552px 0 1px #fff, 52px -164px 0 0 #fff, 556px -622px 0 1px #fff, 593px -178px 0 0 #fff, 762px -732px 0 0 #fff, 691px -133px 0 0 #fff, 509px -638px 0 1px #fff, 573px -729px 0 0 #fff, 1121px -513px 0 1px #fff, 597px -234px 0 0 #fff, 638px -37px 0 0 #fff, 847px -387px 0 0 #fff, 882px -358px 0 1px #fff, 624px -555px 0 0 #fff, 88px -737px 0 1px #fff, 574px -289px 0 0 #fff, 965px -103px 0 0 #fff, 400px -752px 0 0 #fff, 415px -170px 0 0 #fff, 565px -632px 0 0 #fff, 656px -171px 0 0 #fff, 662px -717px 0 0 #fff, 468px -536px 0 0 #fff, 486px -695px 0 0 #fff, 363px -523px 0 0 #fff, 87px -455px 0 0 #fff, 585px -68px 0 0 #fff, 669px -802px 0 0 #fff, 658px -664px 0 0 #fff, 840px -185px 0 0 #fff, 159px -520px 0 0 #fff, 909px -521px 0 1px #fff, 781px -207px 0 0 #fff, 678px -234px 0 1px #fff, 91px -355px 0 1px #fff, 742px -523px 0 0 #fff, 899px -608px 0 0 #fff, 425px -704px 0 1px #fff, 113px -66px 0 1px #fff, 306px -199px 0 1px #fff, 1004px -224px 0 1px #fff, 72px -695px 0 0 #fff, 599px -28px 0 0 #fff, 410px -331px 0 1px #fff, 898px -400px 0 0 #fff, 448px -389px 0 0 #fff, 876px -600px 0 0 #fff, 64px -783px 0 1px #fff, 496px -282px 0 1px #fff, 474px -393px 0 0 #fff, 290px -488px 0 1px #fff, 644px -242px 0 1px #fff, 1166px -408px 0 0 #fff, 82px -314px 0 0 #fff, 880px -605px 0 0 #fff, 1172px -651px 0 0 #fff, 965px -2px 0 0 #fff, 645px -390px 0 0 #fff, 549px -474px 0 0 #fff, 1016px -744px 0 0 #fff, 573px -178px 0 0 #fff, 91px -416px 0 0 #fff, 261px -35px 0 0 #fff, 123px -649px 0 0 #fff; }
+[data-theme='xmas'] .app::after { box-shadow: 951px -238px 0 0 #fff, 826px -421px 0 1px #fff, 6px -604px 0 0 #fff, 26px -196px 0 0 #fff, 237px -415px 0 0 #fff, 780px -593px 0 0 #fff, 413px -655px 0 0 #fff, 677px -245px 0 0 #fff, 965px -281px 0 0 #fff, 161px -785px 0 0 #fff, 231px -320px 0 0 #fff, 526px -198px 0 0 #fff, 84px -449px 0 1px #fff, 1071px -810px 0 1px #fff, 710px -744px 0 1px #fff, 1112px -356px 0 0 #fff, 637px -423px 0 1px #fff, 996px -411px 0 1px #fff, 234px -185px 0 0 #fff, 749px -296px 0 0 #fff, 851px -92px 0 0 #fff, 137px -177px 0 0 #fff, 401px -168px 0 0 #fff, 980px -388px 0 1px #fff, 1143px -649px 0 0 #fff, 333px -640px 0 0 #fff, 668px -314px 0 0 #fff, 529px -266px 0 0 #fff, 9px -93px 0 1px #fff, 638px -697px 0 0 #fff, 996px -15px 0 0 #fff, 991px -282px 0 1px #fff, 502px -399px 0 0 #fff, 730px -586px 0 0 #fff, 3px -128px 0 1px #fff, 641px -263px 0 0 #fff, 956px -19px 0 0 #fff, 625px -302px 0 0 #fff, 905px -419px 0 1px #fff, 741px -143px 0 0 #fff, 887px -736px 0 0 #fff, 363px -528px 0 0 #fff, 761px -618px 0 0 #fff, 717px -129px 0 0 #fff, 191px -742px 0 0 #fff; animation-duration: 34s; opacity: 0.7; }
+@keyframes xmas-snow {
+  from { transform: translateY(0); }
+  to { transform: translateY(820px); }
+}
+
+/* Candy-cane stripes */
+[data-theme='xmas'] .footer {
+  border-top: none;
+  background: repeating-linear-gradient(45deg, #dd0000 0 10px, #fff 10px 20px) top / 100% 8px no-repeat;
+  padding-top: 24px;
+}
+[data-theme='xmas'] .sidebar-logo {
+  border-top: none;
+  background: repeating-linear-gradient(45deg, #fff 0 8px, #dd0000 8px 16px) top / 100% 6px no-repeat;
+  padding-top: 18px;
+  position: relative;
+}
+[data-theme='xmas'] .team-card {
+  border: 6px solid transparent;
+  border-image: repeating-linear-gradient(45deg, #dd0000 0 10px, #fff 10px 20px) 6;
+}
+[data-theme='xmas'] .panel,
+[data-theme='xmas'] .setting,
+[data-theme='xmas'] .timeline-item {
+  border-color: #eeee77;
+}
+
+/* Santa hat on the logo */
+[data-theme='xmas'] .sidebar-logo::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 2px;
+  width: 58px;
+  height: 46px;
+  transform: rotate(-14deg);
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxNiAxMycgc2hhcGUtcmVuZGVyaW5nPSdjcmlzcEVkZ2VzJz48cGF0aCBmaWxsPScjY2MwMDAwJyBkPSdNMiAxMGgxMVY5aC0xVjdoLTFWNWgtMVY0SDlWM0g3djFINnYxSDV2Mkg0djJIM3YxSDJ6Jy8+PHBhdGggZmlsbD0nI2ZmM2IzYicgZD0nTTYgNWgxdjFINnpNNSA3aDF2MUg1eicvPjxwYXRoIGZpbGw9JyNjYzAwMDAnIGQ9J005IDNoMnYxaDF2MWgxdjFoLTJWNWgtMVY0SDl6Jy8+PHBhdGggZmlsbD0nI2ZmZmZmZicgZD0nTTEgMTBoMTN2M0gxeicvPjxwYXRoIGZpbGw9JyNkZGRkZGQnIGQ9J00xIDEyaDEzdjFIMXonLz48cGF0aCBmaWxsPScjZmZmZmZmJyBkPSdNMTIgNWgzdjNoLTN6Jy8+PC9zdmc+") no-repeat center / contain;
+  image-rendering: pixelated;
+}
+
+/* A little tree after the titles */
+[data-theme='xmas'] .title::after {
+  content: ' 🎄';
+  text-shadow: none;
+}
+
+/* Team rows on the white team stay readable */
+[data-theme='xmas'] .team-card[data-team='white'] {
+  --team-row-text: #052b14;
+}
+
+/* The stick-throwing figure gets a Santa outfit */
+[data-theme='xmas'] .shuffle-scene {
+  --ss-shirt: #dd0000;
+  --ss-pants: #dd0000;
+  --ss-shoe: #000;
+}
+
+/* Score colours on the blue night */
+[data-theme='xmas'] [data-team] {
+  --score-color: var(--team-bg);
+  --score-label-color: var(--team-bg);
+}
+[data-theme='xmas'] [data-team='black'] {
+  --score-color: #000;
+  --score-label-color: #000;
+}
+[data-theme='xmas'] .score-value {
+  text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.35);
+}

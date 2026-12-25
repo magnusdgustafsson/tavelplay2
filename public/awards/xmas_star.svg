@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <circle cx="16" cy="16" r="15" fill="#1b2a6b" stroke="#0b1236" stroke-width="2"/>
+  <circle cx="16" cy="16" r="12" fill="#2a3d99" stroke="#0b1236" stroke-width="1"/>
+  <!-- tall white star-boy hat -->
+  <path d="M16 4 L22 24 L10 24 Z" fill="#ffffff" stroke="#0b1236" stroke-width="1"/>
+  <rect x="9" y="24" width="14" height="3" fill="#f0f0f0" stroke="#0b1236" stroke-width="1"/>
+  <!-- gold stars on the hat -->
+  <path d="M16 9 l1 2 h2 l-1.5 1.5 l0.5 2 l-2-1 l-2 1 l0.5-2 l-1.5-1.5 h2 z" fill="#eeee77" stroke="#8a6d00" stroke-width="0.5"/>
+  <rect x="13" y="18" width="2" height="2" fill="#eeee77"/><rect x="17" y="20" width="2" height="2" fill="#eeee77"/>
+  <rect x="15" y="15" width="1" height="1" fill="#eeee77"/>
+</svg>
