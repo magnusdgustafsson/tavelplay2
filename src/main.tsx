@@ -14,12 +14,12 @@ import '@fontsource/orbitron/latin-900.css';
 import '@fontsource/jetbrains-mono/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-800.css';
 import './styles/base.css';
-import './themes';
+import { resolveTheme } from './themes';
 import { App } from './App';
 import { useStore } from './state/store';
 
 // Apply the saved theme before the first paint to avoid a flash.
-document.documentElement.dataset.theme = useStore.getState().theme;
+document.documentElement.dataset.theme = resolveTheme(useStore.getState().theme);
 
 // New versions install in the background and apply on the next launch.
 registerSW({ immediate: true });

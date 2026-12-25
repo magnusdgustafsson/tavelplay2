@@ -4,7 +4,8 @@ import type { TeamColor } from '../domain/types';
 import { teamLabel } from '../domain/types';
 import { computePlayerStats } from '../domain/stats';
 import { useStore } from '../state/store';
-import { THEME_AWARDS } from '../themes';
+import { THEME_AWARDS, resolveTheme } from '../themes';
+import type { AppliedTheme } from '../themes';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -12,8 +13,28 @@ export function asset(path: string) {
   return `${BASE}${path}`;
 }
 
+/**
+ * The theme actually shown. For "Seasonal" this follows the date, and it is
+ * re-checked every hour and whenever the app comes back to the foreground.
+ */
+export function useAppliedTheme(): AppliedTheme {
+  const picked = useStore((s) => s.theme);
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    if (picked !== 'seasonal') return;
+    const tick = () => setNow(new Date());
+    const t = setInterval(tick, 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [picked]);
+  return resolveTheme(picked, now);
+}
+
 export function AwardIcon({ id, title }: { id: AwardId; title?: string }) {
-  const theme = useStore((s) => s.theme);
+  const theme = useAppliedTheme();
   const o = THEME_AWARDS[theme]?.[id];
   const icon = o?.icon ?? id;
   const label = o ? o.name : title;
@@ -22,7 +43,7 @@ export function AwardIcon({ id, title }: { id: AwardId; title?: string }) {
 
 /** The award's name in the current theme (e.g. "Julskinka" in the Christmas theme). */
 export function useAwardName() {
-  const theme = useStore((s) => s.theme);
+  const theme = useAppliedTheme();
   return (id: string, fallback: string) => THEME_AWARDS[theme]?.[id]?.name ?? fallback;
 }
 

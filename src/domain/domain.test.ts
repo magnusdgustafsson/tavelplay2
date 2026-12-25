@@ -1,3 +1,4 @@
+import { resolveTheme } from '../themes';
 import { describe, expect, it } from 'vitest';
 import type { Game, Player, Settings, Side } from './types';
 import { DEFAULT_SETTINGS } from './types';
@@ -420,5 +421,18 @@ describe('goalkeeper goals and assists', () => {
     const s = computeGoalkeeperStats(gks, games);
     expect(s.get('G1')!.wins).toBe(s.get('G2')!.wins);
     expect(bestGoalkeeperIds(gks, s)).toEqual(['G1']);
+  });
+});
+
+describe('seasonal theme', () => {
+  it('is Christmas in December and C64 the rest of the year', () => {
+    expect(resolveTheme('seasonal', new Date(2026, 11, 1))).toBe('xmas');
+    expect(resolveTheme('seasonal', new Date(2026, 11, 31, 23, 59))).toBe('xmas');
+    expect(resolveTheme('seasonal', new Date(2027, 0, 1))).toBe('c64');
+    expect(resolveTheme('seasonal', new Date(2026, 5, 20))).toBe('c64');
+  });
+  it('other themes are not affected by the date', () => {
+    expect(resolveTheme('arena', new Date(2026, 11, 24))).toBe('arena');
+    expect(resolveTheme('c64', new Date(2026, 11, 24))).toBe('c64');
   });
 });

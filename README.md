@@ -33,7 +33,11 @@ works offline once opened.
   most wins/points/goals/assists and the pig award
 - Game history with editing and deleting – all stats are recalculated
 - Today's stats exported as a PNG image (share sheet on iPad)
-- Three themes: **C64 Retro**, **Modern Light** and **Arena**
+- Themes: **C64 Retro**, **Modern Light**, **Arena** and **Seasonal**, which
+  follows the calendar: a Christmas theme in December (snow, candy-cane
+  stripes, Santa, and Christmas awards like Julskinka and Rudolf), C64 Retro
+  the rest of the year. New seasons are added in `SEASONS` in
+  `src/themes/index.ts` with their own CSS file
 - The current game survives a reload and the screen is kept awake during
   a game
 

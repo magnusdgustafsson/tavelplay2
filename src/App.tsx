@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useStore } from './state/store';
 import { Sidebar } from './ui/Sidebar';
 import { DialogHost } from './ui/dialogs';
+import { useAppliedTheme } from './ui/common';
 import { Entries } from './screens/Entries';
 import { Settings } from './screens/Settings';
 import { Teams } from './screens/Teams';
@@ -12,7 +13,7 @@ import { Stats } from './screens/Stats';
 
 export function App() {
   const screen = useStore((s) => s.screen);
-  const theme = useStore((s) => s.theme);
+  const theme = useAppliedTheme();
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

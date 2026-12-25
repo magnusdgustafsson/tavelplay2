@@ -2,11 +2,11 @@ import { LEGEND, LEGEND_GK } from '../domain/awards';
 import { sortedStandings } from '../domain/stats';
 import { useStore } from '../state/store';
 import { themeInfo } from '../themes';
-import { AwardIcon, asset, useAwardName, usePlayerStats, usePlusMinusActive } from './common';
+import { AwardIcon, asset, useAppliedTheme, useAwardName, usePlayerStats, usePlusMinusActive } from './common';
 
 export function Sidebar() {
   const screen = useStore((s) => s.screen);
-  const theme = useStore((s) => s.theme);
+  const theme = useAppliedTheme();
   const players = useStore((s) => s.players);
   const gkEnabled = useStore((s) => s.settings.goalkeepersEnabled);
   const stats = usePlayerStats();

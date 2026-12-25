@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { TEAM_COLORS, teamLabel } from '../domain/types';
 import type { TeamColor } from '../domain/types';
 import { useStore } from '../state/store';
-import { THEMES } from '../themes';
+import { THEMES, resolveTheme, themeInfo } from '../themes';
 import { WIN_BY_TWO_CAP } from '../domain/stats';
 import { confirmDialog } from '../ui/dialogs';
 
@@ -156,12 +156,17 @@ export function Settings() {
                   className={`theme-option${t.id === theme ? ' selected' : ''}`}
                   onClick={() => setTheme(t.id)}
                 >
-                  <span className={`theme-preview theme-preview-${t.id}`}>
+                  <span className={`theme-preview theme-preview-${resolveTheme(t.id)}`}>
                     <span>3</span>
                     <span>–</span>
                     <span>2</span>
                   </span>
-                  <span className="theme-option-name">{t.name}</span>
+                  <span className="theme-option-name">
+                    {t.name}
+                    {t.id === 'seasonal' && (
+                      <small className="theme-option-sub">Now: {themeInfo(resolveTheme('seasonal')).name}</small>
+                    )}
+                  </span>
                 </button>
               ))}
             </div>
